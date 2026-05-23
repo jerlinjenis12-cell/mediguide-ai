@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with health and identity info",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "healthScore": { "type": "number" },
+        "language": { "type": "string", "enum": ["en", "ta", "hi", "te", "ml", "kn"] },
+        "emergencyContacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "phone": { "type": "string" },
+              "relationship": { "type": "string" }
+            },
+            "required": ["id", "name", "phone"]
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "MedicalReport": {
+      "title": "Medical Report",
+      "description": "Uploaded medical document and AI analysis",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "uploadedAt": { "type": "string", "format": "date-time" },
+        "reportType": { "type": "string" },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "summary": { "type": "string" },
+            "riskLevel": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+            "abnormalValues": { "type": "array", "items": { "type": "string" } },
+            "suggestions": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Health reminders for medicines, water, etc",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["medicine", "water", "exercise", "sleep", "appointment"] },
+        "title": { "type": "string" },
+        "time": { "type": "string" },
+        "days": { "type": "array", "items": { "type": "string" } },
+        "active": { "type": "boolean" }
+      }
+    },
+    "HealthLog": {
+      "title": "Health Log",
+      "description": "Daily metrics for dashboard",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "steps": { "type": "number" },
+        "waterIntake": { "type": "number" },
+        "sleepHours": { "type": "number" },
+        "mood": { "type": "string" },
+        "bpSystolic": { "type": "number" },
+        "bpDiastolic": { "type": "number" },
+        "heartRate": { "type": "number" }
+      }
+    },
+    "FamilyMember": {
+      "title": "Family Member",
+      "description": "Linked family profiles",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "relationship": { "type": "string" },
+        "gender": { "type": "string" },
+        "age": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Root user profiles"
+    },
+    "/reports/{reportId}": {
+      "schema": "MedicalReport",
+      "description": "Global report collection, secured by userId"
+    },
+    "/reminders/{reminderId}": {
+      "schema": "Reminder",
+      "description": "User health reminders"
+    },
+    "/healthLogs/{logId}": {
+      "schema": "HealthLog",
+      "description": "Daily health metrics"
+    },
+    "/familyMembers/{familyId}": {
+      "schema": "FamilyMember",
+      "description": "Linked family members"
+    }
+  }
+}

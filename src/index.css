@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-medical-50: #f0f9ff;
+  --color-medical-100: #e0f2fe;
+  --color-medical-500: #3b82f6;
+  --color-medical-600: #2563eb;
+  --color-medical-700: #1d4ed8;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-[#04091a] text-[#f8fafc];
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+    position: relative;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+.bg-mesh {
+  @apply fixed inset-0 -z-10 opacity-60 pointer-events-none;
+  background: 
+    radial-gradient(circle at 0% 0%, #1e3a8a 0%, transparent 40%), 
+    radial-gradient(circle at 100% 0%, #0d9488 0%, transparent 40%), 
+    radial-gradient(circle at 100% 100%, #1e40af 0%, transparent 40%), 
+    radial-gradient(circle at 0% 100%, #3b82f6 0%, transparent 40%);
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-[20px] border border-white/10;
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-[20px] border border-white/10 rounded-[24px];
+}
+
+.glass-card-bright {
+  @apply bg-white/10 border border-white/20 rounded-[20px];
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
